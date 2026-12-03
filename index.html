@@ -1,0 +1,348 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Jeux de l’atelier</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column, same palette as the poster (cream, ink, orange, teal); the games sit in a two-column card grid. */
+:root {
+  --bg: #FBF4E6;
+  --surface: #FFFDF8;
+  --fg: #1F1B2D;
+  --muted: #5B5670;
+  --line: #1F1B2D;
+  --accent: #F28C4B;
+  --teal: #7FD6CC;
+  --on-color: #1F1B2D;
+  --band: #1F1B2D;
+  --band-fg: #FBF4E6;
+  --font-head: 'Space Grotesk', Arial, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16131E;
+    --surface: #201C2C;
+    --fg: #F4ECDC;
+    --muted: #B7B0C8;
+    --line: #7D7699;
+    --band: #2A2540;
+    --band-fg: #F4ECDC;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16131E;
+  --surface: #201C2C;
+  --fg: #F4ECDC;
+  --muted: #B7B0C8;
+  --line: #7D7699;
+  --band: #2A2540;
+  --band-fg: #F4ECDC;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 16px/1.55 var(--font-body);
+}
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-head); font-weight: 700; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+/* Hero */
+.hero { padding-block: 40px 28px; display: grid; gap: 18px; }
+.pill {
+  justify-self: start;
+  padding: 6px 14px;
+  background: var(--teal);
+  color: var(--on-color);
+  border: 3px solid var(--line);
+  font: 700 14px/1.2 var(--font-head);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(2.3rem, 9vw, 4.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.lead { font-size: 1.15rem; font-weight: 600; max-width: 34em; }
+
+/* Practical facts */
+.facts {
+  background: var(--band);
+  color: var(--band-fg);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px 28px;
+}
+.facts div { min-width: 0; }
+.label {
+  font: 700 12px/1.2 var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.value { font: 700 1.5rem/1.2 var(--font-head); }
+
+/* Sections */
+section { padding-block: 36px 0; }
+h2 { font-size: clamp(1.6rem, 5vw, 2.1rem); line-height: 1.1; margin-bottom: 18px; }
+
+.steps { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; counter-reset: step; }
+.steps li { counter-increment: step; border-top: 4px solid var(--accent); padding-top: 12px; min-width: 0; }
+.steps li::before { content: counter(step); display: block; font: 700 2rem/1 var(--font-head); margin-bottom: 6px; }
+.steps strong { display: block; font-family: var(--font-head); font-size: 1.1rem; margin-bottom: 2px; }
+.steps span { color: var(--muted); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 22px;
+  background: var(--accent);
+  color: var(--on-color);
+  border: 2px solid var(--line);
+  font: 700 1rem/1.2 var(--font-body);
+  text-decoration: none;
+}
+.btn:disabled { background: var(--surface); color: var(--muted); border-style: dashed; cursor: not-allowed; }
+.note { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
+
+summary:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Games */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; align-items: start; }
+.card { background: var(--surface); border: 2px solid var(--line); padding: 18px 20px; display: grid; gap: 10px; min-width: 0; }
+.card h3 { font-size: 1.35rem; line-height: 1.15; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.meta li { padding: 2px 10px; background: var(--teal); color: var(--on-color); font-size: 0.875rem; font-weight: 700; }
+.goal { color: var(--fg); }
+details { border-top: 2px solid var(--line); padding-top: 10px; }
+summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+details ol { margin: 10px 0 0; padding-left: 1.3em; display: grid; gap: 6px; }
+details .end { margin-top: 10px; font-weight: 600; }
+details .tip { margin-top: 8px; color: var(--muted); font-size: 0.9rem; }
+
+footer { padding-block: 36px 40px; color: var(--muted); font-size: 0.9rem; display: grid; gap: 6px; }
+
+</style>
+
+<main class="wrap">
+  <header class="hero">
+    <span class="pill">Atelier détente · IUT</span>
+    <h1>Les 11 jeux de l’atelier</h1>
+    <p class="lead">Un moment de détente entre amis, sans compétition. Choisis ton jeu, dis-nous combien vous êtes, et viens jouer après ton repas.</p>
+  </header>
+
+  <div class="facts">
+    <div><div class="label">Quand</div><div class="value">Mercredi 20 janvier<br>12 h 20 – 13 h 20</div></div>
+    <div><div class="label">Où</div><div class="value">En salle<br>[à définir]</div></div>
+    <div><div class="label">Prix</div><div class="value">Gratuit<br>30 places</div></div>
+  </div>
+
+  <section id="inscription" aria-labelledby="t-inscription">
+    <h2 id="t-inscription">S’inscrire en 3 étapes</h2>
+    <ol class="steps">
+      <li><strong>Choisis un jeu</strong><span>Lis les règles ci-dessous et repère celui qui te donne envie.</span></li>
+      <li><strong>Compte ton groupe</strong><span>Toi compris. Le nombre de joueurs conseillés est indiqué pour chaque jeu.</span></li>
+      <li><strong>Remplis le formulaire</strong><span>Ton nom, le jeu choisi et le nombre de personnes. Les 30 places sont attribuées dans l’ordre d’inscription.</span></li>
+    </ol>
+    <!-- Quand le formulaire existe : remplacer le bouton par <a class="btn" href="https://…">S’inscrire</a> -->
+    <button class="btn" type="button" disabled>Formulaire d’inscription : lien à venir</button>
+    <p class="note">Les inscriptions ouvrent bientôt. Garde cette page : les règles de chaque jeu y restent.</p>
+  </section>
+
+  <section id="jeux" aria-labelledby="t-jeux">
+    <h2 id="t-jeux">Les jeux et leurs règles</h2>
+    <div class="grid" id="liste"></div>
+  </section>
+
+  <footer>
+    <p>Résumés simplifiés pour démarrer vite : les règles complètes sont dans chaque boîte, empruntée à la ludothèque.</p>
+    <p>Projet tutoré · BUT Mesures Physiques · IUT</p>
+  </footer>
+</main>
+
+<script>
+const GAMES = [
+  {
+    name: "Loup-garou", min: 8, max: 18, players: "8 à 18 joueurs", time: "30 min",
+    goal: "Villageois contre loups-garous : chaque camp veut éliminer l’autre.",
+    steps: [
+      "Un animateur, qui ne joue pas, distribue en secret une carte rôle à chacun : villageois, loup-garou, voyante, sorcière, chasseur…",
+      "La nuit, tout le monde ferme les yeux. L’animateur réveille chaque rôle à son tour : les loups-garous choisissent une victime, la voyante découvre le rôle d’un joueur, la sorcière peut soigner ou empoisonner.",
+      "Le jour, le village apprend qui a été éliminé, discute, puis vote pour éliminer un suspect.",
+      "On enchaîne nuits et jours jusqu’à la victoire d’un camp."
+    ],
+    end: "Les villageois gagnent quand tous les loups-garous sont éliminés. Les loups-garous gagnent quand il ne reste plus de villageois.",
+    tip: "Un membre de l’organisation fait l’animateur."
+  },
+  {
+    name: "Uno", min: 2, max: 10, players: "2 à 10 joueurs", time: "30 min",
+    goal: "Se débarrasser de toutes ses cartes le premier.",
+    steps: [
+      "Chacun reçoit 7 cartes. On retourne la première carte de la pioche.",
+      "À son tour, on pose une carte de la même couleur ou du même chiffre (ou symbole) que la dernière carte posée. Sinon, on pioche une carte.",
+      "Cartes spéciales : +2 et +4 (le joueur suivant pioche), changement de sens, passe-tour, joker (on choisit la couleur).",
+      "Avec une seule carte en main, il faut dire « Uno ! ». Si on l’oublie et qu’un joueur le remarque, on pioche 2 cartes."
+    ],
+    end: "Le premier joueur sans carte gagne la manche."
+  },
+  {
+    name: "Skyjo", min: 2, max: 8, players: "2 à 8 joueurs", time: "30 min",
+    goal: "Avoir le moins de points possible.",
+    steps: [
+      "Chacun place 12 cartes face cachée devant lui, en grille de 4 colonnes de 3 cartes, puis en retourne 2.",
+      "À son tour, on prend la carte visible de la défausse ou on pioche. On l’échange avec une carte de sa grille ; si on avait pioché, on peut aussi la défausser et retourner une carte cachée.",
+      "Trois cartes identiques dans une même colonne : la colonne est retirée du jeu.",
+      "Quand un joueur a retourné toutes ses cartes, chacun joue un dernier tour. On additionne ensuite les cartes (de −2 à 12) : si celui qui a terminé n’a pas le score le plus bas, son total est doublé."
+    ],
+    end: "La partie s’arrête quand un joueur dépasse 100 points. Le plus petit total gagne."
+  },
+  {
+    name: "Time’s Up", min: 4, max: 12, players: "4 à 12 joueurs", time: "30 min",
+    goal: "Faire deviner à son équipe le plus de cartes possible.",
+    steps: [
+      "Deux équipes. Les cartes à faire deviner sont mélangées dans une pioche commune.",
+      "Manche 1 : un joueur fait deviner un maximum de cartes à son équipe en 30 secondes, en parlant librement, sans dire le nom de la carte.",
+      "Manche 2 : mêmes cartes, mais avec un seul mot par carte.",
+      "Manche 3 : mêmes cartes, mimes uniquement, sans parler. Les équipes jouent à tour de rôle."
+    ],
+    end: "L’équipe qui a deviné le plus de cartes sur les trois manches gagne.",
+    tip: "Plus on connaît les cartes, plus les manches 2 et 3 sont drôles."
+  },
+  {
+    name: "Code Names", min: 4, max: 8, players: "4 à 8 joueurs", time: "15 min",
+    goal: "Faire trouver à son équipe tous ses mots secrets avant l’équipe adverse.",
+    steps: [
+      "25 cartes mots forment une grille de 5 sur 5. Deux équipes, rouge et bleue, ont chacune un maître-espion qui voit la carte-clé.",
+      "Le maître-espion donne un indice : un seul mot, suivi d’un nombre (combien de mots de la grille il évoque).",
+      "Son équipe désigne des mots, un par un. Mot de son équipe : elle peut continuer. Mot neutre : le tour s’arrête. Mot de l’équipe adverse : il compte pour elle et le tour s’arrête.",
+      "Le mot assassin : l’équipe qui le désigne perd tout de suite."
+    ],
+    end: "La première équipe qui a trouvé tous ses mots gagne.",
+    tip: "Le maître-espion ne peut pas donner un mot écrit sur la grille."
+  },
+  {
+    name: "Jungle Speed", min: 2, max: 10, players: "2 à 10 joueurs", time: "15 min",
+    goal: "Se débarrasser de toutes ses cartes le premier.",
+    steps: [
+      "Chacun reçoit une pile de cartes face cachée. Le totem est posé au centre de la table.",
+      "À tour de rôle, on retourne la carte du dessus de sa pile devant soi.",
+      "Si deux joueurs ont le même symbole face visible, c’est un duel : le premier qui attrape le totem gagne. Le perdant ramasse les cartes visibles des deux joueurs et les met sous sa pile.",
+      "On ne touche au totem que pour un duel. Une prise par erreur se paie en ramassant des cartes."
+    ],
+    end: "Le premier joueur qui n’a plus de cartes dans sa pile gagne.",
+    tip: "Des cartes spéciales existent dans la boîte : l’animateur les explique au besoin."
+  },
+  {
+    name: "Mito", min: 3, max: 5, players: "3 à 5 joueurs", time: "15 min",
+    goal: "Être le premier à se débarrasser de toutes ses cartes, en jouant honnêtement ou en trichant.",
+    steps: [
+      "Un joueur est la gardienne (carte verte). Elle distribue 8 cartes à chacun et retourne une carte pour former la défausse.",
+      "À son tour, on pose une carte de valeur juste en dessous ou juste au-dessus de la défausse (de 1 à 5 : après 5 on peut aller à 1, et après 1 à 5).",
+      "Cartes spéciales : moustique, cafard, araignée, fourmi. Leurs effets sont décrits dans la boîte. La carte Mito ne se joue pas et ne se donne pas : seule la triche permet de s’en débarrasser.",
+      "On peut tricher en se défaussant discrètement d’une carte (sous la table, dans la manche). Les mains restent toujours visibles, et la dernière carte doit être posée normalement.",
+      "Seule la gardienne peut accuser en criant « Stop ». Si l’accusé a triché, il reçoit une carte de la gardienne et devient la nouvelle gardienne. S’il est innocent, la gardienne pioche une carte et reste gardienne."
+    ],
+    end: "Le premier joueur sans carte gagne la partie simple."
+  },
+  {
+    name: "Cluedo", min: 3, max: 6, players: "3 à 6 joueurs", time: "45 min",
+    goal: "Découvrir qui a commis le meurtre, avec quelle arme et dans quelle pièce.",
+    steps: [
+      "Une carte suspect, une carte arme et une carte pièce sont glissées en secret dans l’enveloppe. Les autres cartes sont distribuées entre les joueurs.",
+      "À son tour, on lance le dé et on se déplace dans le manoir.",
+      "En entrant dans une pièce, on fait une hypothèse : « Je suppose que le coupable est tel suspect, avec telle arme, dans cette pièce. »",
+      "Les autres joueurs, dans l’ordre, montrent en secret une carte qui contredit l’hypothèse, s’ils en ont une. On note les indices dans son carnet de détective.",
+      "Quand on pense avoir trouvé, on fait une accusation et on regarde l’enveloppe. Si c’est juste, on gagne. Sinon, on est éliminé."
+    ],
+    end: "Le premier joueur qui accuse correctement gagne."
+  },
+  {
+    name: "Taco Chat Bouc Cheese Pizza", min: 2, max: 8, players: "2 à 8 joueurs", time: "10 min",
+    goal: "Se débarrasser de toutes ses cartes, puis être le premier à taper sur la pile.",
+    steps: [
+      "Chacun a une pile de cartes face cachée devant lui et ne la regarde pas.",
+      "À tour de rôle, on pose une carte face visible au centre en disant, dans l’ordre : Taco, Chat, Bouc, Cheese, Pizza, puis on recommence.",
+      "Si la carte posée correspond au mot prononcé, tout le monde tape sur la pile. Le dernier à taper ramasse la pile.",
+      "Cartes spéciales : gorille (on se frappe la poitrine), marmotte (on frappe la table à deux mains), narval (mains au-dessus de la tête, en corne). On fait le geste, puis on tape sur la pile. Le dernier ramasse.",
+      "Taper à tort, se tromper de mot ou de geste : on ramasse la pile."
+    ],
+    end: "Le premier joueur qui n’a plus de cartes et qui tape en premier lors d’une correspondance ou d’une carte spéciale gagne."
+  },
+  {
+    name: "Dobble", min: 2, max: 8, players: "2 à 8 joueurs", time: "15 min",
+    goal: "Repérer le plus vite possible le symbole commun à deux cartes.",
+    steps: [
+      "Chaque carte porte 8 symboles. Deux cartes quelconques ont toujours un seul symbole en commun.",
+      "Mini-jeu « La tour infernale » : chacun reçoit une carte face cachée, le reste forme la pioche au centre. On retourne en même temps sa carte et la première carte de la pioche.",
+      "Le premier qui trouve et nomme le symbole commun entre la carte du centre et sa carte prend la carte du centre et la pose sur la sienne. On retourne ensuite la carte suivante."
+    ],
+    end: "Quand la pioche est vide, le joueur qui a le plus de cartes gagne.",
+    tip: "La boîte propose d’autres mini-jeux, avec les mêmes cartes."
+  },
+  {
+    name: "6 qui prend !", min: 2, max: 10, players: "2 à 10 joueurs", time: "45 min",
+    goal: "Ramasser le moins de têtes de bœuf possible.",
+    steps: [
+      "Les cartes sont numérotées de 1 à 104. Chacun reçoit 10 cartes, et 4 cartes posées au centre commencent 4 rangées.",
+      "À chaque tour, tout le monde choisit une carte en secret, puis les révèle en même temps.",
+      "En commençant par la plus petite, chaque carte se place à la fin de la rangée dont la dernière carte est la plus proche en dessous.",
+      "Celui qui pose la 6e carte d’une rangée ramasse les 5 autres : leurs têtes de bœuf sont des points de pénalité, et sa carte commence une nouvelle rangée.",
+      "Si sa carte est plus petite que la fin de toutes les rangées, on choisit une rangée à ramasser."
+    ],
+    end: "Après 10 tours, chacun compte ses têtes de bœuf. Le moins de points gagne."
+  }
+];
+
+const list = document.getElementById('liste');
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+const cards = GAMES.map(function (g) {
+  const card = el('article', 'card');
+  card.appendChild(el('h3', null, g.name));
+
+  const meta = el('ul', 'meta');
+  meta.appendChild(el('li', null, g.players));
+  meta.appendChild(el('li', null, g.time));
+  card.appendChild(meta);
+
+  card.appendChild(el('p', 'goal', g.goal));
+
+  const det = el('details');
+  det.appendChild(el('summary', null, 'Voir les règles'));
+  const ol = el('ol');
+  g.steps.forEach(function (s) { ol.appendChild(el('li', null, s)); });
+  det.appendChild(ol);
+  det.appendChild(el('p', 'end', g.end));
+  if (g.tip) det.appendChild(el('p', 'tip', g.tip));
+  card.appendChild(det);
+
+  list.appendChild(card);
+  return card;
+});
+
+</script>
+
+</body></html>
